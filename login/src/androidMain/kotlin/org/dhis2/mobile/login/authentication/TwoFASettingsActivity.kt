@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import org.dhis2.mobile.login.authentication.ui.StatusCheckingSection
 import org.dhis2.mobile.login.authentication.ui.TwoFASettingsScreen
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 
@@ -32,10 +31,4 @@ private fun TwoFASettingsScreenPreview() {
         onBackClick = {},
         isCheckingStatus = true,
     )
-}
-
-@Preview
-@Composable
-private fun StatusCheckingSectionPreview() {
-    StatusCheckingSection()
 }
