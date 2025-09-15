@@ -275,8 +275,93 @@ class LoginActivity : ActivityGlobalAbstract(), LoginContracts.View {
         if (!isDeletion && accountsCount == 1) {
             blockLoginInfo()
         }
+
+        // ===============================================
+        // NEW CODE: Handle intent extras and deep links
+        // ===============================================
+        handleIntentExtras()
     }
 
+    // ===============================================
+    // NEW METHOD: Handle Intent Extras and Auto-Login
+    // ===============================================
+    private fun handleIntentExtras() {
+        // Check for intent extras (from ADB command)
+        val serverUrl = intent.getStringExtra("server_url") ?: intent.getStringExtra("server")
+        val username = intent.getStringExtra("username") ?: intent.getStringExtra("user")
+        val password = intent.getStringExtra("password") ?: intent.getStringExtra("pass")
+
+        // Check for deep link parameters (from dhis2:// URL)
+        intent.data?.let { uri ->
+            if (uri.scheme == "dhis2" && uri.host == "login") {
+                val deepLinkServer = uri.getQueryParameter("server_url") ?: uri.getQueryParameter("server")
+                val deepLinkUsername = uri.getQueryParameter("username") ?: uri.getQueryParameter("user")
+                val deepLinkPassword = uri.getQueryParameter("password") ?: uri.getQueryParameter("pass")
+
+                // Deep link parameters take precedence
+                populateFieldsAndLogin(
+                    deepLinkServer ?: serverUrl,
+                    deepLinkUsername ?: username,
+                    deepLinkPassword ?: password
+                )
+                return
+            }
+        }
+
+        // Use intent extras if no deep link
+        if (serverUrl != null || username != null || password != null) {
+            populateFieldsAndLogin(serverUrl, username, password)
+        }
+    }
+
+    // ===============================================
+// REMOVE THIS ENTIRE SECTION (lines 315-321 in your code):
+// ===============================================
+    /*
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent != null) {
+            this.intent = intent
+            handleIntentExtras()
+        }
+    }
+    */
+
+    private fun populateFieldsAndLogin(serverUrl: String?, username: String?, password: String?) {
+        // Auto-login if all required fields are provided
+        if (!serverUrl.isNullOrEmpty() && !username.isNullOrEmpty() && !password.isNullOrEmpty()) {
+
+            binding.root.post {
+                // Set the field values
+                binding.serverUrlEdit.setText(serverUrl)
+                binding.userNameEdit.setText(username)
+                binding.userPassEdit.setText(password)
+
+                // Manually trigger the presenter's validation methods
+                // These are the same methods that get called by the TextWatchers
+                presenter.onServerChanged(serverUrl, 0, 0, serverUrl.length)
+                presenter.onUserChanged(username, 0, 0, username.length)
+                presenter.onPassChanged(password, 0, 0, password.length)
+
+                // Wait for validation to complete, then auto-login
+                binding.root.postDelayed({
+                    try {
+                        // Check if validation passed and login button should be enabled
+                        if (presenter.isDataComplete.value == true) {
+                            presenter.onLoginButtonClick()
+                        } else {
+                            // Force login even if validation hasn't completed yet
+                            Timber.d("Forcing login with credentials")
+                            presenter.onLoginButtonClick()
+                        }
+                    } catch (e: Exception) {
+                        Timber.e("Auto-login failed: ${e.message}")
+                        // At least fields are populated for manual login
+                    }
+                }, 1000) // 1 second delay for validation
+            }
+        }
+    }
     private fun provideBiometricButton() {
         binding.biometricButton.setContent {
             val displayBiometric by presenter.canLoginWithBiometrics.observeAsState(false)
@@ -300,7 +385,7 @@ class LoginActivity : ActivityGlobalAbstract(), LoginContracts.View {
 
     private fun checkUrl(urlString: String): Boolean {
         return URLUtil.isValidUrl(urlString) &&
-            Patterns.WEB_URL.matcher(urlString).matches() && urlString.toHttpUrlOrNull() != null
+                Patterns.WEB_URL.matcher(urlString).matches() && urlString.toHttpUrlOrNull() != null
     }
 
     override fun onPause() {

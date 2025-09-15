@@ -67,10 +67,25 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+<!--        <activity-->
+<!--            android:name=".usescases.login.LoginActivity"-->
+<!--            android:configChanges="orientation|screenSize"-->
+<!--            android:windowSoftInputMode="adjustPan" />-->
+        <!-- Replace the existing LoginActivity declaration with this: -->
         <activity
             android:name=".usescases.login.LoginActivity"
+            android:exported="true"
             android:configChanges="orientation|screenSize"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustPan">
+
+            <!-- Add intent filter for deep links -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dhis2" android:host="login" />
+            </intent-filter>
+        </activity>
         <activity android:name=".usescases.main.MainActivity" />
         <activity android:name=".usescases.programEventDetail.ProgramEventDetailActivity" />
         <activity

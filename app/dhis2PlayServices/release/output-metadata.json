@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.dhis2",
+  "variantName": "dhis2PlayServicesRelease",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 145,
+      "versionName": "3.2.1",
+      "outputFile": "dhis2-v3.2.1-googlePlay.apk"
+    }
+  ],
+  "elementType": "File",
+  "baselineProfiles": [
+    {
+      "minApi": 28,
+      "maxApi": 30,
+      "baselineProfiles": [
+        "baselineProfiles/1/dhis2-v3.2.1-googlePlay.dm"
+      ]
+    },
+    {
+      "minApi": 31,
+      "maxApi": 2147483647,
+      "baselineProfiles": [
+        "baselineProfiles/0/dhis2-v3.2.1-googlePlay.dm"
+      ]
+    }
+  ],
+  "minSdkVersionForDexing": 21
+}
