@@ -34,11 +34,7 @@
     <string name="sync_error_title">Problème de synchronisation</string>
     <string name="sync_error_text">Une erreur s´est produite pendant sync. Essayez à nouveau.</string>
     <string name="sync_incomplete_error_text">La synchronisation est terminée, mais nous n\'avons pas reçu de confirmation du serveur pour tous les enregistrements. Ces enregistrements sont toujours marqués comme \"hors ligne\" dans l\'application. Nous vous recommandons de réessayer la synchronisation.</string>
-    <string name="metadata_sync_error">ECHEC: Une erreur s\'est produite dans le processus de synchronisation. Si vous êtes connecté(e) veuillez ressayer, Si l\'erreur persiste, veuillez contacter votre administrateur système. </string>
-    <string name="data_sync_warning">AVERTISSEMENT: La plupart de vos données ont été syncrhonisées mais certains champs ont eu des conflits. Synchronisez votre configuration et ressayez, Vérifiez le statut de synchronisation: les programmes, TEIs et évènements avec conflits sont marqués avec @. </string>
     <string name="data_sync_warning_program">AVERTISSEMENT: La plupart de vos données ont été syncrhonisées mais certains champs ont eu des conflits. Synchronisez votre configuration et ressayez, Si l\'erreur persiste, vérifiez le statut de synchronisation: les programmes, TEIs et évènements avec conflits sont marqués avec @. </string>
-    <string name="data_sync_error">ERREUR: Certaines données n\'ont pas été syncrhonisées.  Vérifiez le statut de synchronisation: les programmes avec erreurs sont marqués avec @, les TEIs et évènements comme $\".</string>
-    <string name="data_sync_error_program">ERREUR: Certaines données n\'ont pas été syncrhonisées. Vérifiez le statut de synchronisation: les TEIs et évènements avec erreurs sont marqués avec $\".</string>
     <string name="server_sync_error">Une erreur s\'est produite et le serveur n\'a pas répondu. Contactez votre administrateur.</string>
 
     <string name="search_result_text">%s résultats trouvé</string>
@@ -201,7 +197,6 @@
         <item quantity="many">Il y a %s programmes avec des paramètres spécifiques</item>
         <item quantity="other">Il y a %s programmes avec des paramètres spécifiques</item>
     </plurals>
-    <string name="settings_sync_period">Période de synchronisation</string>
     <string name="settings_limit_scope">Paramètres limités</string>
     <string name="settings_limit_globally">Globalement</string>
     <string name="settings_limit_program">par programme</string>
@@ -224,8 +219,11 @@
     <string name="settingsSms">Paramètres SMS</string>
     <string name="settingsSms_descr">Cliquez et éditez les paramètres de la passerelle SMS</string>
     <string name="settingsCheckVersion">Mise à jour du logiciel</string>
+    <string name="settingsCheckVersionMessage">Logiciel</string>
     <string name="settingsExportDB">Exportation de la base des données</string>
     <string name="settingsExportDBMessage">Exporter votre base de données et le partager avec l\'administrateur</string>
+    <string name="settingTwoFA">Authentification à deux facteurs</string>
+    <string name="settingsTwoFAStatus">Statut</string>
     <!--endregion-->
 
     <string name="enrollmment_date">Date d\'enrôlement</string>
@@ -477,7 +475,6 @@
     <string name="action_agree">Accord</string>
     <string name="action_continue">Continuer</string>
     <string name="login_server_info_title">URL du serveur</string>
-    <string name="login_server_info_message">Saisissez l\'URL du serveur DHIS 2 de votre organisation tel que fourni par votre administrateur système.\n\nVous pouvez également scanner le code QR avec le lien URL du serveur</string>
     <string name="forgot_your_code">Oublié le code?</string>
     <string name="event_form_end_options_title">Que souhaitez-vous faire pour cet évènement?</string>
     <string name="sectionSelectorEnd">FIN</string>
@@ -720,6 +717,7 @@
     <string name="navigation_charts">Graphiques</string>
     <string name="navigation_notes">Notes</string>
     <string name="navigation_data_entry">Saisie de données</string>
+    <string name="navigation_form">Formulaire</string>
     <string name="navigation_tei_data">Details</string>
     <string name="show_bar_graph">Afficher comme graphique</string>
     <string name="show_line_graph">Afficher comme une ligne</string>
@@ -788,7 +786,6 @@
     <string name="granular_sync_refresh">Actualiser</string>
     <string name="unknown_date">Inconnu</string>
     <string name="granular_sync_refresh_title">Actualiser toutes les données</string>
-    <string name="add_accout">Ajouter une compte</string>
     <string name="delete_account">Supprimer compte</string>
     <string name="manage_accounts">Gérer les comptes</string>
     <string name="troubleshooting_language_title">Langue</string>
@@ -846,6 +843,7 @@
     <string name="not_synced">Non synchronisé</string>
     <string name="sync_retry">Réessayer la synchronisation</string>
     <string name="marked_follow_up">Marqué pour suivi</string>
+    <string name="view_only">Visualiser uniquement</string>
     <string name="skipped">Ignoré</string>
     <string name="programs">Programmes</string>
     <string name="sync_successful">Synchronisation réussie</string>
@@ -870,4 +868,5 @@
     <string name="successful_sync">Synchronisation réussie</string>
     <string name="show_description">Afficher la description</string>
     <string name="hide_description">Masquer la description</string>
+    <string name="transfer">Transférer</string>
     </resources>
